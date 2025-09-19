@@ -1,0 +1,130 @@
+﻿<Page x:Class="DE2Pr.PagesAndWindows.MaterialsForProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F5F9F4"
+      Title="Расчёт материалов">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <!-- Заголовок -->
+            <RowDefinition Height="Auto"/>
+            <!-- Наименование продукта -->
+            <RowDefinition Height="*"/>
+            <!-- Основная часть -->
+        </Grid.RowDefinitions>
+
+        <!-- Наименование продукта по центру -->
+        <Border Grid.Row="1"
+                Background="#EAF3E6"
+                BorderBrush="#2D6033"
+                BorderThickness="2"
+                CornerRadius="6"
+                Padding="10"
+                Margin="0,0,0,20">
+            <TextBlock x:Name="ProductNameTextBlock"
+                       FontFamily="Gabriola"
+                       FontSize="22"
+                       Foreground="#2D6033"
+                       Text="Продукт: [не загружен]"
+                       TextAlignment="Center"
+                       TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Основная часть: слева ввод и результаты, справа таблица -->
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="3*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Левая часть -->
+            <Grid Grid.Column="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Ввод и кнопка -->
+                    <RowDefinition Height="*" />
+                    <!-- Результаты -->
+                </Grid.RowDefinitions>
+
+                <!-- Ввод количества + кнопка -->
+                <WrapPanel Grid.Row="0" Margin="0,0,0,15" Orientation="Horizontal" ItemHeight="Auto" ItemWidth="Auto">
+                    <!-- Блок ввода -->
+                    <Border Background="#F0F7F0" CornerRadius="8" Padding="10" BorderBrush="#2D6033" BorderThickness="1" Margin="0,0,10,10">
+                        <StackPanel>
+                            <TextBlock Text="Введите количество продукции:"
+                           FontFamily="Gabriola"
+                           FontSize="22"
+                           FontWeight="SemiBold"
+                           Foreground="#2D6033"
+                           Margin="0,0,0,8"/>
+                            <TextBox x:Name="QuantityProducedTextBox"
+                         Width="180" Height="36"
+                         FontSize="18"
+                         Padding="6"
+                         Background="White"
+                         BorderBrush="#2D6033"
+                         BorderThickness="1.5"
+                         FontFamily="Gabriola"
+                         VerticalContentAlignment="Center"
+                         HorizontalContentAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Кнопка -->
+                    <Button Content="Рассчитать"
+                Width="160"
+                Height="38"
+                Background="#2D6033"
+                Foreground="White"
+                FontSize="18"
+                FontFamily="Gabriola"
+                BorderBrush="#2D6033"
+                Margin="0,0,0,10"
+                Click="CalculatePurchase_Click"/>
+                </WrapPanel>
+
+                <!-- Результаты -->
+                <Border Grid.Row="1"
+            Background="#FFFFFF"
+            BorderBrush="#2D6033"
+            BorderThickness="1.5"
+            CornerRadius="6"
+            Padding="10"
+            VerticalAlignment="Stretch"
+            MaxHeight="400">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="ResultTextBlock"
+                       FontFamily="Gabriola"
+                       FontSize="18"
+                       Foreground="#2D6033"
+                       Text="Результаты появятся после расчёта"
+                       TextWrapping="Wrap"/>
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <!-- Правая часть (таблица) -->
+            <DataGrid x:Name="MaterialsDataGrid"
+                      Grid.Column="1"
+                      AutoGenerateColumns="False"
+                      HeadersVisibility="Column"
+                      FontFamily="Gabriola"
+                      FontSize="16"
+                      Background="White"
+                      BorderBrush="#2D6033"
+                      GridLinesVisibility="All"
+                      Margin="0"
+                      IsReadOnly="True"
+                      CanUserResizeColumns="True"
+                      CanUserSortColumns="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Материал" Binding="{Binding NameMaterial}" Width="*" />
+                    <DataGridTextColumn Header="На 1 ед." Binding="{Binding RequiredAmountOfMaterial}" Width="140"/>
+                    <DataGridTextColumn Header="На складе" Binding="{Binding QuantityInStock}" Width="140"/>
+                    <DataGridTextColumn Header="Брак (%)" Binding="{Binding PercentageOfMaterialDefects}" Width="140"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </Grid>
+</Page>

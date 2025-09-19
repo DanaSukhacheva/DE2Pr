@@ -1,0 +1,176 @@
+﻿<Window x:Class="DE2Pr.PagesAndWindows.PageEditAdd"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Редактирование / Добавление продукта"
+        Height="580"
+        Width="460"
+        Background="#F7FAF4"
+        FontFamily="Segoe UI"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Поля ввода -->
+        <Grid Grid.Row="1" VerticalAlignment="Top">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="150"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Наименование -->
+            <TextBlock Grid.Row="0" Grid.Column="0" Text="Наименование:" 
+                       FontSize="25" FontFamily="Gabriola" Foreground="#2D6033"
+                       VerticalAlignment="Center" Margin="0,10"/>
+            <TextBox Grid.Row="0" Grid.Column="1" Name="ProductNameTextBox"
+                     FontFamily="Gabriola" FontSize="16" Padding="5"
+                     Margin="0,6"
+                     Background="White"
+                     BorderBrush="#2D6033" BorderThickness="1"/>
+
+            <!-- Тип продукта -->
+            <TextBlock Grid.Row="1" Grid.Column="0" Text="Тип продукта:" 
+                       FontSize="25" FontFamily="Gabriola" Foreground="#2D6033"
+                       VerticalAlignment="Center" Margin="0,10"/>
+            <ComboBox Grid.Row="1" Grid.Column="1" Name="ProductTypeComboBox"
+                      FontFamily="Gabriola" FontSize="16" Padding="4"
+                      Margin="0,6"
+                      Background="White"
+                      BorderBrush="#2D6033" BorderThickness="1"
+                      DisplayMemberPath="ProductType"
+                      SelectedValuePath="IDProductType"/>
+
+            <!-- Артикул -->
+            <TextBlock Grid.Row="2" Grid.Column="0" Text="Артикул:" 
+                       FontSize="25" FontFamily="Gabriola" Foreground="#2D6033"
+                       VerticalAlignment="Center" Margin="0,10"/>
+            <TextBox Grid.Row="2" Grid.Column="1" Name="ArticleTextBox"
+                     FontFamily="Gabriola" FontSize="16" Padding="5"
+                     Margin="0,6"
+                     Background="White"
+                     BorderBrush="#2D6033" BorderThickness="1"/>
+
+            <!-- Минимальная стоимость -->
+            <TextBlock Grid.Row="3" Grid.Column="0" Text="Мин. стоимость:" 
+                       FontSize="25" FontFamily="Gabriola" Foreground="#2D6033"
+                       VerticalAlignment="Center" Margin="0,10"/>
+            <TextBox Grid.Row="3" Grid.Column="1" Name="MinCostTextBox"
+                     FontFamily="Gabriola" FontSize="16" Padding="5"
+                     Margin="0,6"
+                     Background="White"
+                     BorderBrush="#2D6033" BorderThickness="1"/>
+
+            <!-- Ширина рулона -->
+            <TextBlock Grid.Row="4" Grid.Column="0" Text="Ширина рулона:" 
+                       FontSize="25" FontFamily="Gabriola" Foreground="#2D6033"
+                       VerticalAlignment="Center" Margin="0,10"/>
+            <TextBox Grid.Row="4" Grid.Column="1" Name="RollWidthTextBox"
+                     FontFamily="Gabriola" FontSize="16" Padding="5"
+                     Margin="0,6"
+                     Background="White"
+                     BorderBrush="#2D6033" BorderThickness="1"/>
+        </Grid>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Margin="0,20,0,0"
+                    >
+
+            <!-- Сохранить -->
+            <Button Name="SaveButton"
+                    Content="Сохранить"
+                    Width="180" Height="45"
+                    FontSize="20"
+                    Margin="0,0,5,0"
+                    FontFamily="Gabriola"
+                    FontWeight="Bold"
+                    Cursor="Hand"
+                    Click="SaveButton_Click">
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="#2D6033"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="BorderBrush" Value="#2D6033"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="10"
+                                            Padding="6">
+                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#3FA44A"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#265125"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <!-- Отмена -->
+            <Button Name="CancelButton"
+                    Content="Отмена"
+                    Width="180" Height="45"
+                    FontSize="20"
+                    FontFamily="Gabriola"
+                    Margin="5,0,0,0"
+                    FontWeight="Bold"
+                    Cursor="Hand"
+                    Click="CancelButton_Click">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Background" Value="#2D6033"/>
+                                <Setter Property="Foreground" Value="White"/>
+                                <Setter Property="BorderBrush" Value="#2D6033"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="1"
+                                            CornerRadius="10"
+                                            Padding="6">
+                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#3FA44A"/>
+                                    </Trigger>
+                                    <Trigger Property="IsPressed" Value="True">
+                                        <Setter Property="Background" Value="#265125"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+            </Button>
+
+            
+        </StackPanel>
+    </Grid>
+</Window>
